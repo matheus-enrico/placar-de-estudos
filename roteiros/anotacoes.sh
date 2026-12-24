@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Anotar um estudo, ver o placar da semana mudar, corrigir e apagar; e não perder a matéria que tem anotações.
+# Precisa do navegador: é por esta palavra, neste arquivo, que scripts/produto.sh pula o roteiro onde ele não existe.
 source "$(dirname "${BASH_SOURCE[0]}")/_tela.sh"
 nome="Estudo $$ $RANDOM"
 

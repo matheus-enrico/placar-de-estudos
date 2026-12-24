@@ -27,3 +27,4 @@ Dúvida: a única matéria pode ter sido apagada em outra aba, e aí não há ma
 - Se "Anotar" foi recusado e a única matéria foi apagada em outra aba, mudar de semana mostra o convite com o aviso antigo, sem os campos. Nada se perde.
 - Um texto gigante (centenas de milhares de letras) no nome da matéria pode travar o placar por alguns segundos.
 - No Mac, `npm run ligar` pode não perceber que a porta 3000 está ocupada, se o outro programa não a usar em `127.0.0.1`. Não foi testado lá.
+- O porteiro do GitHub não tem navegador e pula os roteiros `anotacoes.sh` e `materias.sh`. Eles só rodam na microVM, antes do PR.

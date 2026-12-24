@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Cadastrar uma matéria com meta, mudar, e receber um aviso quando o nome já existe ou quando ela tem anotações.
+# Precisa do navegador: é por esta palavra, neste arquivo, que scripts/produto.sh pula o roteiro onde ele não existe.
 source "$(dirname "${BASH_SOURCE[0]}")/_tela.sh"
 nome="Matéria $$ $RANDOM"
 

@@ -1,0 +1,2 @@
+Perder o que foi salvo quando a aplicação desliga e liga de novo => guarda tudo depois de desligar e ligar de novo
+Apagar uma matéria que tem anotações, levando o histórico junto => não apaga matéria que tem anotações

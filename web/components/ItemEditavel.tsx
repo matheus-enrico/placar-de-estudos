@@ -65,7 +65,10 @@ function Confirmacao({ id, descricao, apagar, aoReceber, aoCancelar }: {
     <div role="group" aria-label={`Apagar ${descricao}?`} className="confirmacao">
       <p>Apagar {descricao}? Não dá para desfazer.</p>
       <div className="botoes">
-        <button type="button" className="perigo" onClick={() => void enviar(dados)}>{enviando ? "Apagando…" : "Sim, apagar"}</button>
+        {/* Nasce em parte onde estava "Apagar": o segundo clique de um clique duplo (detail 2) não é resposta à pergunta. */}
+        <button type="button" className="perigo" onClick={(e) => { if (e.detail <= 1) void enviar(dados); }}>
+          {enviando ? "Apagando…" : "Sim, apagar"}
+        </button>
         <button type="button" className="leve" autoFocus onClick={aoCancelar}>Cancelar</button>
       </div>
     </div>

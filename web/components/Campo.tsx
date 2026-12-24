@@ -2,12 +2,15 @@
 
 import { type ComponentProps, useId } from "react";
 
-type Props = { rotulo: string; erro?: string } & ({ opcoes?: undefined } & ComponentProps<"input"> | { opcoes: { valor: number; texto: string }[] } & ComponentProps<"select">);
+type Props = { rotulo: string; erro?: string } & (
+  | ({ opcoes?: undefined } & ComponentProps<"input">)
+  | ({ opcoes: { valor: number; texto: string }[] } & ComponentProps<"select">)
+);
 
 /** Um campo com o nome dele e, logo abaixo, o que corrigir. Com opções, é uma lista de escolha. */
 export function Campo({ rotulo, erro, ...props }: Props) {
   const id = useId();
-  const ligacao = { id, "aria-invalid": Boolean(erro), "aria-describedby": erro ? `${id}-erro` : undefined };
+  const ligacao = { id, autoComplete: "off", "aria-invalid": Boolean(erro), "aria-describedby": erro ? `${id}-erro` : undefined };
   return (
     <div className="campo">
       <label htmlFor={id}>{rotulo}</label>
@@ -18,7 +21,7 @@ export function Campo({ rotulo, erro, ...props }: Props) {
 }
 
 function Entrada(props: Omit<Props, "rotulo" | "erro">) {
-  if (!props.opcoes) return <input autoComplete="off" {...(props as ComponentProps<"input">)} />;
+  if (!props.opcoes) return <input {...(props as ComponentProps<"input">)} />;
   const { opcoes, ...resto } = props;
   return (
     <select {...(resto as ComponentProps<"select">)}>

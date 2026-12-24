@@ -1,0 +1,9 @@
+# Placar de estudos completo (parte 1)
+
+- Telas `/` e `/materias`, com quatro ações em `web/app/acoes.ts`. As regras estão em `web/lib/`, e o SQLite, só em `web/lib/servidor/`.
+- As tabelas nascem na primeira vez que o arquivo é aberto (`banco.ts`, `PRAGMA user_version`). Mudar uma tabela pede um passo novo ali, da versão 1 para a 2.
+- Formulário usa `onSubmit`, e não `action`: com `action`, o React esvazia os campos até quando há erro, e o SPEC manda manter.
+- Clique duplo tem duas travas: um envio por vez (`useEnvio.ts`) e o segundo clique ignorado (`detail > 1`), porque o primeiro termina em milissegundos e o segundo chegaria com os campos vazios.
+- Teste de tela: `web/testes/tela.tsx` monta a página de verdade, com arquivo próprio e relógio parado. O arquivo de teste precisa do `vi.mock("next/cache", ...)`.
+- `web/ligar.mjs` é `.mjs` porque roda antes de haver qualquer coisa instalada.
+- Roteiro com tela começa por `roteiros/_tela.sh`. No `navegador`, o `-s=` vai depois do comando.

@@ -46,7 +46,8 @@ Para usar outro arquivo: `SQLITE_ARQUIVO=/caminho/outro.db npm run ligar`.
 - Se o arquivo de dados for apagado com o placar ligado, ele recomeça vazio.
 - A mesma anotação corrigida em duas abas fica como a última que salvou.
 - Colar um texto gigante (centenas de milhares de letras) no nome da matéria pode travar o placar por alguns segundos ou mais. Nada se perde.
-- Foi testado em Linux. No Mac, ainda não.
+- Foi testado em Linux. No Mac, ainda não. Lá, ele pode não perceber que outro programa já usa a porta 3000, e o endereço abriria esse outro programa.
+- Com o placar aberto em duas abas, em casos raros o aviso do que não deu certo some, ou aparece um aviso antigo. Nada é gravado errado.
 
 ## Para mexer no código
 

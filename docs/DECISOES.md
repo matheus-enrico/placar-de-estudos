@@ -24,5 +24,6 @@ Dúvida: a única matéria pode ter sido apagada em outra aba, e aí não há ma
 - A mesma anotação corrigida em duas abas fica como a última que salvou.
 - `npm run ligar` usa sempre a porta 3000. Se estiver ocupada, avisa e não liga.
 - Ao corrigir, se em outra aba a anotação foi para outra semana e a matéria escolhida foi apagada, o formulário some sem dizer o motivo. Nada é gravado.
+- Se "Anotar" foi recusado e a única matéria foi apagada em outra aba, mudar de semana mostra o convite com o aviso antigo, sem os campos. Nada se perde.
 - Um texto gigante (centenas de milhares de letras) no nome da matéria pode travar o placar por alguns segundos.
 - No Mac, `npm run ligar` pode não perceber que a porta 3000 está ocupada, se o outro programa não a usar em `127.0.0.1`. Não foi testado lá.

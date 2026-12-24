@@ -1,6 +1,6 @@
 # Plano
 
-## [ ] 1. Placar de estudos completo
+## [x] 1. Placar de estudos completo
 Critérios: 4.1, 4.2, 4.3 e 4.4 inteiros
 Risco: sim
 A pessoa cadastra matérias com meta, anota o que estudou, corrige, apaga e acompanha o placar de cada semana. Tudo se confere pelas telas `/` e `/materias`.

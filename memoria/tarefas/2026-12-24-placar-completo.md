@@ -8,3 +8,4 @@
 - Teste de tela: `web/testes/tela.tsx` monta a página de verdade, com arquivo próprio e relógio parado. O arquivo de teste precisa do `vi.mock("next/cache", ...)`.
 - `web/ligar.mjs` é `.mjs` porque roda antes de haver qualquer coisa instalada.
 - Roteiro com tela começa por `roteiros/_tela.sh`. No `navegador`, o `-s=` vai depois do comando.
+- Todo envio traz a tela nova junto, e o componente que mostraria o aviso pode sumir nela. No placar, `UltimoAviso.tsx` guarda a resposta acima da escolha entre o convite e o placar. Tela que troca de forma depois de um envio precisa disso.

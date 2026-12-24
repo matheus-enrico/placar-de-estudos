@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FormularioDeAnotar, ListaDeAnotacoes } from "@/components/Anotacoes";
 import { FalhaDosDados } from "@/components/Aviso";
 import { NavegacaoDaSemana, PlacarDaSemana } from "@/components/Placar";
+import { GuardaUltimoAviso, UltimoAviso } from "@/components/UltimoAviso";
 import { hoje, semanaPedida, vizinhas } from "@/lib/datas";
 import { quadroDaSemana } from "@/lib/servidor/anotacoes";
 import { tenta } from "@/lib/servidor/banco";
@@ -18,7 +19,9 @@ export default async function Placar({ searchParams }: Props) {
   return (
     <main>
       <h1>Placar de estudos</h1>
-      {quadro ? <Conteudo dia={dia} semana={semana} quadro={quadro} /> : <FalhaDosDados />}
+      <GuardaUltimoAviso>
+        {quadro ? <Conteudo dia={dia} semana={semana} quadro={quadro} /> : <FalhaDosDados />}
+      </GuardaUltimoAviso>
     </main>
   );
 }
@@ -30,6 +33,7 @@ function Conteudo({ dia, semana, quadro }: {
   if (placar.length === 0) {
     return (
       <section>
+        <UltimoAviso />
         <p>Ainda não há nenhuma matéria. Cadastre a primeira, com a meta de minutos por semana, e comece a anotar.</p>
         <p><Link className="botao" href="/materias">Cadastrar a primeira matéria</Link></p>
       </section>

@@ -9,6 +9,7 @@ import { Aviso } from "./Aviso";
 import { Campo } from "./Campo";
 import { Formulario } from "./Formulario";
 import { ItemEditavel } from "./ItemEditavel";
+import { useGuardaAviso } from "./UltimoAviso";
 
 type DadosDosCampos = { materias: Pick<Materia, "id" | "nome">[]; hoje: string };
 
@@ -25,7 +26,7 @@ function CamposDaAnotacao({ erros, anotacao, materias, hoje }: DadosDosCampos & 
 
 export function FormularioDeAnotar({ salvar, ...dados }: DadosDosCampos & { salvar: Acao }) {
   return (
-    <Formulario acao={salvar} botao="Anotar">
+    <Formulario acao={salvar} botao="Anotar" aoReceber={useGuardaAviso()}>
       {(erros) => <CamposDaAnotacao erros={erros} {...dados} />}
     </Formulario>
   );
@@ -33,6 +34,11 @@ export function FormularioDeAnotar({ salvar, ...dados }: DadosDosCampos & { salv
 
 export function ListaDeAnotacoes({ anotacoes, salvar, apagar, ...dados }: DadosDosCampos & { anotacoes: Anotacao[]; salvar: Acao; apagar: Acao }) {
   const [aviso, setAviso] = useState<Resposta>();
+  const guarda = useGuardaAviso();
+  function avisa(resposta?: Resposta) {
+    setAviso(resposta);
+    guarda(resposta);
+  }
   return (
     <>
       <Aviso resposta={aviso} />
@@ -42,7 +48,7 @@ export function ListaDeAnotacoes({ anotacoes, salvar, apagar, ...dados }: DadosD
             const resumo = `${anotacao.minutos} min em ${mostraDia(anotacao.dia)}`;
             return (
               <ItemEditavel key={anotacao.id} id={anotacao.id} descricao={`${anotacao.materia}, ${resumo}`} mudar="Corrigir"
-                salvar={salvar} apagar={apagar} avisar={setAviso}
+                salvar={salvar} apagar={apagar} avisar={avisa}
                 campos={(erros) => <CamposDaAnotacao erros={erros} anotacao={anotacao} {...dados} />}>
                 <p><strong>{anotacao.materia}</strong> <span>{resumo}</span></p>
               </ItemEditavel>
